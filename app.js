@@ -99,15 +99,22 @@ function deleteItem(e) {
     // removeFromLocalStorage(id);
 }
 // edit function
-function editTem(e) {
-    console.log("edit item");
+function editItem(e) {
+    const element = e.currentTarget.parentElement.parentElement;
+    // set edit item
+    editElement = e.currentTarget.parentElement.previousElementSibling;
+    // set form value
+    grocery.value = editElement.innerHTML;
+    editFlag = true;
+    editID = element.dataset.id;
+    submitBtn.textContent = "edit";
 }
 // set back to default
 function setBackToDefault() {
     grocery.value = "";
-    editFlag = false;
-    editID = "";
-    submitNtm.textContent = "submit";
+    editFlag = true;
+    editID = element.dataset.id;
+    submitNtm.textContent = "edit";
 }
 // ****** LOCAL STORAGE **********
 function addToLocalStorage(id, value) {
