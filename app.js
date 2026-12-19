@@ -42,7 +42,10 @@ function addItem(e) {
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>`;
-
+        const deleteBtn = element.querySelector(".delete-btn");
+        const editBtn = element.querySelector(".edit-btn");
+        deleteBtn.addEventListener("click", deleteItem);
+        editBtn.addEventListener("click", editItem);
         // append child
         list.appendChild(element);
         // display alert
