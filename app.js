@@ -112,9 +112,9 @@ function editItem(e) {
 // set back to default
 function setBackToDefault() {
     grocery.value = "";
-    editFlag = true;
-    editID = element.dataset.id;
-    submitNtm.textContent = "edit";
+    editFlag = false;
+    editID = "";
+    submitNtm.textContent = "submit";
 }
 // ****** LOCAL STORAGE **********
 function addToLocalStorage(id, value) {
