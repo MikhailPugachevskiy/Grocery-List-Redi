@@ -55,7 +55,11 @@ function addItem(e) {
         // srt back to default
         setBackToDefault();
     } else if (value && editFlag) {
-        console.log("editing");
+        editElement.innterHTML = value;
+        displayAlert("value changed", "success");
+        // edit local storage
+        editLocalStorage(editID, value);
+        setBackToDefault();
     } else {
         displayAlert("please enter value", "danger");
     }
@@ -121,4 +125,5 @@ function addToLocalStorage(id, value) {
     // console.log("added to local storage");
 }
 function removeFromLocalStorage(id) { }
+function editLocalStorage(id, value) { }
 // ****** SETUP ITEMS **********
