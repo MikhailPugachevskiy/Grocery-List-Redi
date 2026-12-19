@@ -16,6 +16,9 @@ let editID = "";
 form.addEventListener("submit", addItem);
 // clear items
 clearBtn.addEventListener("click", clearItems);
+
+
+
 // ****** FUNCTIONS **********
 function addItem(e) {
     e.preventDefault();
@@ -38,7 +41,8 @@ function addItem(e) {
                         <button type="button" class="delete-btn">
                             <i class="fas fa-trash"></i>
                         </button>
-                    </div>`
+                    </div>`;
+
         // append child
         list.appendChild(element);
         // display alert
@@ -80,6 +84,8 @@ function clearItems() {
     setBackToDefault();
     // localStorage.removeItem("list");
 }
+// delete function
+// edit function
 // set back to default
 function setBackToDefault() {
     grocery.value = "";
