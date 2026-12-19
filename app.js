@@ -17,8 +17,6 @@ form.addEventListener("submit", addItem);
 // clear items
 clearBtn.addEventListener("click", clearItems);
 
-
-
 // ****** FUNCTIONS **********
 function addItem(e) {
     e.preventDefault();
@@ -88,7 +86,21 @@ function clearItems() {
     // localStorage.removeItem("list");
 }
 // delete function
+function deleteItem(e) {
+    const element = e.currentTarget.parentElement.parentElement;
+    list.removeChild(element);
+    if (list.children.length === 0) {
+        container.classList.remove("show-container");
+    }
+    displayAlert("item removed", "danger");
+    setBackToDefault();
+    // remove from local storage 
+    removeFromLocalStorage(id);
+}
 // edit function
+function editTem(e) {
+    console.log("edit item");
+}
 // set back to default
 function setBackToDefault() {
     grocery.value = "";
