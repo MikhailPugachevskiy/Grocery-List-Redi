@@ -87,7 +87,7 @@ function clearItems() {
     container.classList.remove("show-container");
     displayAlert("empty list", "danger");
     setBackToDefault();
-    // localStorage.removeItem("list");
+    localStorage.removeItem("list");
 }
 // delete function
 function deleteItem(e) {
@@ -124,13 +124,21 @@ function setBackToDefault() {
 function addToLocalStorage(id, value) {
     const grocery = { id, value };
     let items = getLocalStorage();
-    console.log(items);
 
     items.push(grocery);
     localStorage.setItem("list", JSON.stringify(items));
     // console.log("added to local storage");
 }
-function removeFromLocalStorage(id) { }
+function removeFromLocal(id) {
+    let items = getLocalStorage();
+
+    items = items.filter(function (item) {
+        if (item.id !== id) {
+            return item;
+        }
+    });
+    localStorage.setItem("list", JSON.stringify(items));
+}
 function editLocalStorage(id, value) { }
 function getLocalStorage() {
     return localStorage.getItem("list")
