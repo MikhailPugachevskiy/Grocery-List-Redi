@@ -2,7 +2,7 @@
 
 A simple grocery list app built with vanilla JavaScript. You can add, edit and delete items, and your list is saved in the browser, so it is still there after a page reload.
 
-This project is my prework for the ReDI School Full-Stack Web Development program. I built it by following the code-along tutorial by John Smilga.
+This project is a prework for the ReDI School Full-Stack Web Development program. It is built by following the code-along tutorial by John Smilga.
 
 ## Features
 
@@ -38,7 +38,7 @@ No installation or build step is needed.
 └── fontawesome-free-5.12.0-web   # Icons
 ```
 
-## What I Learned
+## Learning Content
 
 - Selecting and creating DOM elements with JavaScript
 - Handling events (form submit, button clicks, page load)
