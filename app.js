@@ -35,7 +35,7 @@ function addItem(e) {
         // srt back to default
         setBackToDefault();
     } else if (value && editFlag) {
-        editElement.innterHTML = value;
+        editElement.innerHTML = value;
         displayAlert("value changed", "success");
         // edit local storage
         editLocalStorage(editID, value);
@@ -46,24 +46,24 @@ function addItem(e) {
 }
 // display alert
 function displayAlert(text, action) {
-    alert.textContent = "empty value";
-    alert.classList.add(`alert - ${action} `);
+    alert.textContent = "text";
+    alert.classList.add(`alert-${action}`);
 
     // remove alert
     setTimeout(function () {
         alert.textContent = "";
-        alert.classList.remove(`alert - $(action)`);
+        alert.classList.remove(`alert-${action}`);
     }, 1000);
 }
 // clear items
 function clearItems() {
-    const items = document.querySelectorAll()(".grocery-item");
+    const items = document.querySelectorAll(".grocery-item");
 
     if (items.length > 0) {
         items.forEach(function (item) {
             list.removeChild(item);
         });
-    }
+    } https://github.com/john-smilga/javascript-basic-projects/tree/master/14-grocery-bud
     container.classList.remove("show-container");
     displayAlert("empty list", "danger");
     setBackToDefault();
@@ -80,7 +80,7 @@ function deleteItem(e) {
     displayAlert("item removed", "danger");
     setBackToDefault();
     // remove from local storage 
-    // removeFromLocalStorage(id);
+    removeFromLocalStorage(id);
 }
 // edit function
 function editItem(e) {
@@ -98,7 +98,7 @@ function setBackToDefault() {
     grocery.value = "";
     editFlag = false;
     editID = "";
-    submitNtm.textContent = "submit";
+    submitBtn.textContent = "submit";
 }
 // ****** LOCAL STORAGE **********
 function addToLocalStorage(id, value) {
@@ -109,7 +109,7 @@ function addToLocalStorage(id, value) {
     localStorage.setItem("list", JSON.stringify(items));
     // console.log("added to local storage");
 }
-function removeFromLocal(id) {
+function removeFromLocalStorage(id) {
     let items = getLocalStorage();
 
     items = items.filter(function (item) {
