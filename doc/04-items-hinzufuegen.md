@@ -55,11 +55,11 @@ Liest den aktuellen Text aus dem Eingabefeld.
 
 - `getTime()` liefert die Millisekunden seit dem 1.1.1970, zum Beispiel `1734700000000`.
 - `toString()` macht daraus einen Text.
-- Das ergibt eine **eindeutige ID** für jeden Eintrag (solange nicht zwei Einträge in derselben Millisekunde entstehen). Mit dieser ID finden wir den Eintrag später zum Löschen oder Bearbeiten wieder.
+- Das ergibt eine **eindeutige ID** für jeden Eintrag (solange nicht zwei Einträge in derselben Millisekunde entstehen). Mit dieser ID findet man den Eintrag später zum Löschen oder Bearbeiten wieder.
 
 ### `if (value && !editFlag)`
 
-`value` ist ein String. Ein **leerer String ist "falsy"**, ein String mit Inhalt ist "truthy". Die Bedingung bedeutet also: "Es wurde etwas eingegeben **und** wir sind nicht im Bearbeiten-Modus."
+`value` ist ein String. Ein **leerer String ist "falsy"**, ein String mit Inhalt ist "truthy". Die Bedingung bedeutet also: "Es wurde etwas eingegeben **und** man ist nicht im Bearbeiten-Modus."
 
 ### Die drei Zweige
 
