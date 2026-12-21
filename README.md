@@ -32,10 +32,16 @@ No installation or build step is needed.
 
 ```
 .
-├── index.html                    # Page structure
-├── styles.css                    # Styling
-├── app.js                        # App logic
-└── fontawesome-free-5.12.0-web   # Icons
+├── index.html                     # Page structure
+├── styles.css                     # Styling
+├── app.js                         # App logic
+└── fontawesome-free-5.12.0-web    # Icons (reduced to the files needed)
+    ├── css
+    │   └── all.min.css
+    └── webfonts
+        ├── fa-solid-900.woff2
+        ├── fa-solid-900.woff
+        └── fa-solid-900.ttf
 ```
 
 ## Learning Content
