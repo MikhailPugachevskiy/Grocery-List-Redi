@@ -1,0 +1,775 @@
+================================================================================
+LERNSKRIPT
+Halluzinationen, Ungenauigkeiten und Verzerrungen in KI erkennen
+(Recognizing Hallucinations, Inaccuracies, and Bias in AI)
+================================================================================
+
+--------------------------------------------------------------------------------
+ÜBERSICHT: DAS WICHTIGSTE AUF EINER SEITE
+--------------------------------------------------------------------------------
+
+1. KI-Halluzinationen (hallucinations): Die KI erzeugt Inhalte, die echt
+   wirken, aber erfunden sind, und tritt dabei selbstsicher auf.
+   Folgen: Falschinformationen, Vertrauensverlust.
+
+2. Ungenauigkeiten und Verzerrungen (inaccuracies and bias) entstehen
+   hauptsächlich durch die TRAININGSDATEN (training data), manchmal auch durch
+   die Eingabe (input) oder das Modell (model) selbst.
+
+3. Ausgaben prüfen in 4 Schritten (reviewing output):
+   (1) Verstehen, wie das System funktioniert
+   (2) Ausgabe untersuchen
+   (3) Auf Verzerrungen prüfen
+   (4) Grenzen der KI erkennen
+
+4. Verzerrungen verringern (bias mitigation) mit 3 Methoden:
+   Vorverarbeitung (data pre-processing)    = VOR dem Modell, an den Daten
+   Algorithmische Anpassung (algorithmic adjustments) = IM Modell
+   Nachverarbeitung (data post-processing)  = NACH dem Modell, an den Ergebnissen
+
+5. Ethischer und verantwortungsvoller Einsatz (ethical and responsible use)
+   beruht auf 3 Säulen:
+   Transparenz (transparency), Verantwortlichkeit (accountability),
+   laufende Überwachung (ongoing monitoring).
+
+
+================================================================================
+KAPITEL 1: EINFÜHRUNG
+Recognizing Hallucinations, Inaccuracies, and Bias in AI
+================================================================================
+
+Kernaussage
+-----------
+Unser Alltag ist eng mit KI-generierten Inhalten (AI-generated content)
+verbunden. Deshalb ist es wichtig, ihre Schwächen zu kennen: Halluzinationen,
+Ungenauigkeiten und Verzerrungen.
+
+Das Beispiel aus dem Video
+--------------------------
+Man liest einen interessanten Nachrichtenartikel und stellt fest, dass nicht
+ein Experte, sondern ein Algorithmus ihn geschrieben hat. Das ist spannend,
+aber es kann sich unbemerkt Folgendes einschleichen:
+  - kleine Fehler (inaccuracies)
+  - Voreingenommenheit (bias)
+
+Lerneffekt
+---------------------
+  1. Halluzinationen der KI in verschiedenen Bereichen verstehen
+  2. Erkennen, wie KI unfaire oder irreführende Ergebnisse liefern kann
+  3. KI-Inhalte kritisch bewerten (critical evaluation) und Verzerrungen
+     korrigieren
+  4. Den ethischen Einsatz von KI kennenlernen: Transparenz,
+     Verantwortlichkeit und ständige Überwachung
+
+
+================================================================================
+KAPITEL 2: KI-HALLUZINATIONEN VERSTEHEN
+Understanding AI-Generated Hallucinations
+================================================================================
+
+Lernziel: Die Folgen von KI-Halluzinationen bei Bild- und Texterzeugung
+erkennen (recognize the implications of AI-generated hallucinations in image
+and text generation).
+
+2.1 Generative KI (generative AI)
+---------------------------------
+Generative KI ist ein Bereich der künstlichen Intelligenz (artificial
+intelligence, AI), der NEUE Inhalte erzeugt. Bekannt ist sie vor allem für:
+  - Bilderzeugung (image generation): realistisch wirkende Bilder aus dem Nichts
+  - Texterzeugung (text generation): zusammenhängende, menschlich klingende Texte
+
+2.2 Was ist eine Halluzination? (hallucination)
+-----------------------------------------------
+Die KI erschafft etwas Neues auf Grundlage dessen, was sie "kennt", und
+präsentiert es teils sehr selbstsicher, obwohl es falsch oder erfunden ist.
+Vergleich aus dem Video: ähnlich wie die menschliche Fantasie.
+
+WICHTIG: Der Text oder das Bild wirkt echt. Genau das macht es gefährlich.
+
+2.2.1 Beispiele aus dem Video
+-----------------------------
+a) Deepfake-Video (deep fake) von Obama, 2018
+   Der Filmemacher Jordan Peele erstellte zusammen mit BuzzFeed ein
+   Deepfake-Video des früheren US-Präsidenten Barack Obama. Es zeigt, wie
+   Technologie für Desinformationskampagnen genutzt werden könnte.
+
+b) KI-geschriebener Zeitungsartikel, 2020
+   Ein von GPT-3 erzeugter fiktiver Artikel wurde im "Guardian" veröffentlicht,
+   um die Fähigkeiten der Technik zu zeigen. Er war so überzeugend, dass viele
+   Leser glaubten, ein Mensch habe ihn geschrieben.
+
+c) Falsche Aussagen unter dem Namen bekannter Personen
+   Auf sozialen Netzwerken können KI-Inhalte provokante Meinungen im Namen
+   bekannter Personen verbreiten. Die Person hat das nie gesagt, aber die
+   Inhalte wirken so überzeugend, dass sie weit geteilt werden.
+
+d) US-Präsidentschaftswahl 2016
+   Eine Studie der Universität Oxford fand heraus: KI-gesteuerte Bots
+   (AI-driven bots) verbreiteten irreführende Informationen und Propaganda.
+   Ein Beispiel war ein falscher Artikel, in dem eine angesehene religiöse
+   Persönlichkeit angeblich einen umstrittenen Kandidaten unterstützte.
+   Er wurde massenhaft geteilt.
+
+e) Gedankenspiel: Deepfake eines Staatsoberhaupts
+   Ein Video, in dem ein Staatschef behauptet, Außerirdische hätten die Erde
+   angegriffen. Würde es sich vor der Richtigstellung weit verbreiten, könnte
+   es Panik auslösen.
+
+2.3 Begriffe: Fehlinformation und Desinformation
+------------------------------------------------
+  - Fehlinformation (misinformation): falsche Informationen, auch ohne
+    Absicht verbreitet
+  - Desinformation (disinformation): falsche Informationen, die ABSICHTLICH
+    verbreitet werden, um zu täuschen
+
+2.4 Folgen von KI-Halluzinationen (implications)
+------------------------------------------------
+  - Falsche oder konstruierte Erzählungen (false or contrived narratives),
+    zum Beispiel falsche "Erinnerungen" an Ereignisse, die nie stattfanden
+  - Schwer zu entscheiden, was echt und zuverlässig ist (authenticity and
+    reliability)
+  - Verwirrung und Verbreitung von Falschinformationen
+  - Vertrauensverlust in digitale Kommunikation und digitale Bilder und
+    Inhalte (erosion of trust)
+  - Gesellschaftliche Spannungen, tiefere politische und soziale Spaltung
+    (social unrest, political and social divisions)
+  - Rufschädigung der betroffenen Person (damage to reputation)
+  - Beeinflussung der Wahrnehmung von Ereignissen (perception of events)
+
+2.5 Was tun?
+------------
+  - Informationen aus dem Internet prüfen und validieren (scrutinize and
+    validate information)
+  - Sich über die Technologie informieren (educate ourselves)
+  - Schutzmaßnahmen gegen Missbrauch entwickeln (safeguards), und trotzdem
+    die Vorteile der Technik nutzen
+
+Merksatz Kapitel 2
+------------------
+Halluzination = überzeugend wirkender, aber erfundener KI-Inhalt. Die Folgen
+sind Falschinformationen und Vertrauensverlust.
+
+
+================================================================================
+KAPITEL 3: UNGENAUIGKEITEN UND VERZERRUNGEN ERKENNEN
+Identifying Inaccuracies and Biases
+================================================================================
+
+Lernziel: Erkennen, wie der Prozess der generativen KI unbeabsichtigt zu
+verzerrten oder ungenauen Ergebnissen führen kann.
+
+3.1 Wie funktioniert generative KI? (vereinfacht)
+-------------------------------------------------
+  EINGABE (input)  ->  MODELL (generative model)  ->  AUSGABE (output)
+
+  - Eingabe: zum Beispiel Text oder Bilddaten
+  - Das Modell ist ein Modell des maschinellen Lernens (machine learning
+    model), trainiert mit sehr großen Datenmengen (extensive datasets)
+  - Es erzeugt neue Ausgaben, die die Muster der Trainingsdaten nachahmen
+    (mimic the patterns in the training data)
+  - Beispiel: Ein Textmodell bekommt einen Satz und erzeugt eine Fortsetzung
+
+3.2 Wo entstehen Probleme?
+--------------------------
+Verzerrungen (biases) können sich einschleichen in:
+  (a) die Trainingsdaten (training data)   <- die häufigste Ursache
+  (b) die Eingabe (input)
+  (c) das KI-Modell selbst (the AI model itself)
+
+Vereinfacht: Die KI lernt aus Daten von Menschen und übernimmt dabei auch
+deren Vorurteile und Lücken.
+
+3.3 Beispiele aus dem Video
+---------------------------
+a) Geschlechter-Verzerrung in Texten (gender bias)
+   Ein Textmodell, das mit historischer Literatur trainiert wurde, setzt nach
+   "Der Arzt ist ..." eher eine männliche Fortsetzung ("er sagte") als eine
+   weibliche. Es spiegelt historische Rollenbilder wider.
+
+b) Bewerbungen automatisch vorsortieren (resume screening)
+   Eine KI sollte bei einem Tech-Unternehmen die besten Kandidaten finden und
+   lernte aus früheren Einstellungen. Da frühere erfolgreiche Bewerber meist
+   Männer waren, bevorzugte sie Männer. Das verstärkte das bestehende
+   Ungleichgewicht und diskriminierende Praktiken (reinforcing discriminatory
+   hiring practices).
+
+c) Chatbot eines Tech-Konzerns auf einer Social-Media-Plattform
+   Er sollte menschenähnlich chatten, lernte aber aus beleidigenden und
+   voreingenommenen Nutzereingaben und veröffentlichte unangemessene Beiträge.
+   Die Entwickler nahmen ihn innerhalb von 24 Stunden vom Netz.
+
+d) Justiz und Strafvollzug (law enforcement and judiciary)
+   Eine in den USA eingesetzte Software schätzte die Wahrscheinlichkeit
+   erneuter Straffälligkeit (likelihood of reoffending) ein. Berichten zufolge
+   war sie rassistisch verzerrt (racial bias). Folge: ungerechte Behandlung
+   und Unterschiede bei Urteilen.
+
+e) Kreditvergabe (loan approvals)
+   Wenn die Trainingsdaten historische soziale Ungleichheiten enthalten
+   (zum Beispiel wurden Menschen aus bestimmten Stadtvierteln, die mit
+   Hautfarbe zusammenhängen, früher oft abgelehnt), kann die KI Menschen
+   allein wegen ihrer Adresse ablehnen. Eine Studie von 2018 (Reveal, Center
+   for Investigative Reporting) zeigte, dass in Philadelphia
+   Afroamerikaner und Latinos häufiger abgelehnt wurden als weiße
+   Antragsteller, selbst bei vergleichbarem Einkommen, Kreditsumme und
+   Wohngegend.
+
+3.4 Folgen (consequences)
+-------------------------
+  - Zunächst: nutzlose oder irreführende Vorhersagen (inaccurate predictions)
+  - Dann: Unfairness, Diskriminierung (discrimination), Fehlinformation
+  - Gesellschaft: bestehende Vorurteile werden verstärkt, normalisiert oder
+    verschlimmert (reinforce, normalize, worsen societal prejudices)
+
+3.5 Wie lässt sich das verringern? (mitigation)
+-----------------------------------------------
+  1. Auf die Daten achten, mit denen das System trainiert wird
+  2. Gründliche Tests auf Verzerrung und Genauigkeit (rigorous testing)
+  3. Laufende Überwachung der Ausgaben (ongoing monitoring)
+
+3.6 Wichtigster Gedanke
+-----------------------
+KI-Systeme sind WERKZEUGE, die von Menschen geschaffen wurden. Sie können die
+Vorurteile und Grenzen ihrer Schöpfer widerspiegeln. Ethischer KI-Einsatz
+braucht daher nicht nur technische Lösungen, sondern auch soziales und
+politisches Bewusstsein.
+
+Merksatz Kapitel 3
+------------------
+Verzerrte Daten rein -> verzerrte Ergebnisse raus
+(englisch: "garbage in, garbage out", sinngemäß: schlechte Daten, schlechte
+Ergebnisse).
+
+
+================================================================================
+KAPITEL 4: ZUVERLÄSSIGKEIT DER AUSGABE BEWERTEN
+Evaluating Output Reliability
+================================================================================
+
+Lernziel: Die vier Schritte kennen, mit denen man die Ausgaben generativer KI
+prüft, um ihre Zuverlässigkeit sicherzustellen (reliability).
+
+4.1 Warum prüfen?
+-----------------
+Man darf KI-Ausgaben nicht einfach glauben (not at face value). Man sollte
+kritisch betrachten:
+  - mit welchen Daten das System trainiert wurde
+  - nach welcher Logik und welchen Algorithmen es entscheidet
+  - in welchem Zusammenhang (context) es eingesetzt wird
+
+4.2 Die 4 Schritte (WICHTIG!)
+-------------------------------------------
+
+  SCHRITT 1: Verstehen, wie das KI-System funktioniert
+             (understand how the AI system works)
+             - Mit welchen Daten wurde es trainiert?
+             - Wie erzeugt es seine Ausgaben?
+             Beispiel: Bei engen, einseitigen Trainingsdaten kann die Ausgabe
+             von Natur aus verzerrt oder ungenau sein.
+
+  SCHRITT 2: Die Ausgabe untersuchen (examine the output)
+             - Ergibt das Sinn?
+             - Passt es zu dem, was ich als wahr kenne?
+             Rolle: Detektiv (detective), der nach Hinweisen auf Fehler sucht.
+             Bei zweifelhaften oder widersprüchlichen Aussagen: nachforschen.
+
+  SCHRITT 3: Auf Verzerrungen prüfen (scrutinize for bias)
+             - Gibt es Muster, die bestimmte Gruppen ungerechtfertigt
+               bevorzugen oder benachteiligen?
+
+  SCHRITT 4: Die Grenzen der KI erkennen (recognize the limitations of AI)
+             - Auch die beste KI hat keine menschliche Urteilskraft
+               (human judgment) und keinen gesunden Menschenverstand
+               (common sense).
+
+Eselsbrücke: VERSTEHEN -> UNTERSUCHEN -> VERZERRUNG PRÜFEN -> GRENZEN KENNEN.
+
+Die ersten beiden Schritte und die letzten beiden gehören zusammen:
+Erst das System und die Ausgabe, dann Fairness und Grenzen.
+
+NICHT die 4 Schritte sind: Trainingsdaten überarbeiten (das ist eine
+Konsequenz aus der Prüfung) und die Ausgabe an die Marke des Unternehmens
+anpassen (das ist Redaktionsarbeit).
+
+4.3 Beispiele aus dem Video
+---------------------------
+a) Kinderbetreuungsgeld-Affäre in den Niederlanden (Netherlands childcare
+   benefits affair) - Beispiel für Schritt 3
+   Ein KI-System stufte rechtmäßige Anträge fälschlich als Betrug ein
+   (fraudulent). Betroffen waren vor allem Familien mit niedrigem Einkommen
+   oder aus ethnischen Minderheiten und Einwandererfamilien. Das zeigt:
+   Besonders bei Entscheidungen über Menschen muss man Ausgaben regelmäßig
+   auf Verzerrungen prüfen.
+
+b) Spam-Filter (spam detection) - Beispiel für Schritt 4
+   Er filtert viele unerwünschte Nachrichten, kann aber wichtige E-Mails wegen
+   bestimmter Schlüsselwörter als Spam einstufen. Ein Mensch würde den
+   Zusammenhang lesen und den Fehler vermeiden.
+
+c) Gesichtserkennung (facial recognition), 2020
+   Eine Polizeibehörde in den USA nahm einen Afroamerikaner fälschlich fest,
+   weil das System sein Führerschein-Foto mit dem Überwachungsvideo eines
+   Ladendiebs verwechselt hatte. Die Technik erkennt People of Color
+   überproportional häufig falsch, weil sie vor allem mit Fotos weißer
+   Gesichter trainiert wurde.
+   Was hätte geholfen? Die Entwickler hätten das System VOR dem Einsatz über
+   verschiedene demografische Gruppen hinweg testen und die Trainingsdaten
+   um mehr unterschiedliche Gesichter erweitern sollen (diversifying training
+   data).
+
+4.4 Ziel der kritischen Prüfung
+-------------------------------
+Herausfinden, ob die Ausgabe
+  - die Realität richtig wiedergibt (accurately reflects reality),
+  - ethischen Standards entspricht (aligns with ethical standards),
+  - ihren Zweck erfüllt (serves its intended purpose),
+  - ohne schädliche Verzerrung oder andere unerwünschte Folgen.
+
+4.5 Wer braucht diese Fähigkeit?
+--------------------------------
+ALLE Nutzer von Technologie, nicht nur IT-Fachleute. Die Fähigkeit stärkt den
+ethischen, fairen und verantwortungsvollen Umgang mit KI.
+
+Merksatz Kapitel 4
+------------------
+Nie blind glauben: erst das System verstehen, dann die Ausgabe prüfen, dann
+auf Verzerrung achten, und immer die Grenzen der KI im Kopf behalten.
+
+
+================================================================================
+KAPITEL 5: STRATEGIEN ZUM VERRINGERN VON VERZERRUNGEN
+Exploring Bias Mitigation Strategies
+================================================================================
+
+Lernziel: Ansätze und Techniken kennen, mit denen Verzerrungen in KI-Modellen
+verringert werden (approaches and techniques for mitigating biases).
+
+5.1 Ausgangspunkt
+-----------------
+Auch scheinbar neutrale KI kann Gruppen wegen Merkmalen wie Herkunft
+(race), Geschlecht (gender) oder Alter (age) bevorzugen oder benachteiligen.
+Die Verzerrungen kommen oft aus den Trainingsdaten. Es gibt drei Methoden.
+
+5.2 Die drei Methoden im Überblick
+----------------------------------
+
+  Zeitpunkt     Methode (Englisch)               Was wird verändert?
+  ------------  -------------------------------  ---------------------------
+  VOR dem       Datenvorverarbeitung             die Trainingsdaten
+  Training      (data pre-processing)
+  IM Modell     Algorithmische Anpassungen       die Funktionsweise
+                (algorithmic adjustments)        des Modells
+  NACH der      Datennachverarbeitung            die Ergebnisse
+  Vorhersage    (data post-processing)           (Ausgaben)
+
+5.3 Methode 1: Datenvorverarbeitung (data pre-processing)
+---------------------------------------------------------
+Die Trainingsdaten werden verändert, BEVOR das Modell sie sieht:
+  - verzerrte Elemente entfernen
+  - vielfältigere Daten hinzufügen, um Ungleichgewichte auszugleichen
+
+Beispiel Kredit-KI: Sie wurde hauptsächlich mit Daten städtischer Kunden
+trainiert und benachteiligt deshalb möglicherweise Antragsteller vom Land.
+Lösung: mehr Datensätze von Menschen aus ländlichen Gegenden hinzufügen.
+
+5.4 Methode 2: Algorithmische Anpassungen (algorithmic adjustments)
+-------------------------------------------------------------------
+Die innere Funktionsweise des Modells wird angepasst, damit Verzerrungen
+weniger Einfluss haben:
+  - den Lernalgorithmus so ändern, dass er bestimmten Merkmalen weniger
+    Gewicht gibt
+  - eine Fairness-Bedingung (fairness constraint) in den Lernprozess einbauen
+
+Beispiel Kredit-KI: Die Postleitzahl (zip code) hängt oft mit Einkommen oder
+ethnischer Zusammensetzung zusammen und kann so unbeabsichtigt Verzerrung
+einführen. Wird ihre Bedeutung verringert, stützt sich die Entscheidung auf
+mehr individuelle Kreditfaktoren und weniger auf den Wohnort.
+
+5.5 Methode 3: Datennachverarbeitung (data post-processing)
+-----------------------------------------------------------
+Eingriffe NACHDEM das Modell seine Vorhersagen gemacht hat. Die Ausgabe wird
+korrigiert (re-calibrating the results), damit die Ergebnisse für
+verschiedene Gruppen fair und ausgewogen sind.
+
+Beispiel Kredit-KI: Das System lehnt überproportional viele Anträge aus einer
+bestimmten Postleitzahl ab, obwohl die Kreditgeschichte vergleichbar ist.
+Lösung: diese Entscheidungen erneut prüfen oder ein Fairness-Kriterium
+einführen, das für eine ausgewogene Zustimmungsquote über alle Postleitzahlen
+sorgt.
+
+HINWEIS: Das Beispiel "Kredit-KI lehnt zu viele Anträge aus bestimmten
+Gebieten ab" gehört zur NACHVERARBEITUNG, weil das Problem schon in den
+Ergebnissen sichtbar ist und die Ergebnisse korrigiert werden.
+
+5.6 Beispiel Personalbewertung (HR performance evaluation)
+----------------------------------------------------------
+Ein KI-System in einem internationalen Konzern wurde zuerst mit Daten leistungsstarker
+Mitarbeiter aus der Zentrale trainiert und bevorzugte unbeabsichtigt deren
+kulturelle Eigenschaften (cultural traits).
+  - Vorverarbeitung: Daten aus den weltweiten Niederlassungen hinzufügen
+    -> fairere, repräsentativere Bewertungen
+  - Algorithmische Anpassung: Parameter ändern, damit kulturelle Merkmale
+    weniger zählen, oder eine Fairness-Bedingung im Lernprozess einführen
+
+5.7 Merkhilfe
+-------------
+  VOR dem Modell   = Daten ändern        (Pre-processing)
+  IM Modell        = Algorithmus ändern  (Algorithmic adjustments)
+  NACH dem Modell  = Ergebnisse ändern   (Post-processing)
+
+Merksatz Kapitel 5
+------------------
+Verzerrungen lassen sich an drei Stellen bekämpfen: bei den Daten, im
+Algorithmus und bei den Ergebnissen.
+
+
+================================================================================
+KAPITEL 6: ETHISCHER UND VERANTWORTUNGSVOLLER EINSATZ
+Promoting Ethical and Responsible Use
+================================================================================
+
+Lernziel: Die Bedeutung von ethischem und verantwortungsvollem KI-Einsatz
+erkennen (ethical and responsible use of AI).
+
+6.1 Hintergrund
+---------------
+Der weltweite KI-Markt wächst stark. Laut Kurs wird erwartet, dass er bis
+2025 rund 60 Milliarden US-Dollar erreicht. Je mehr KI verbreitet ist, desto
+wichtiger werden Transparenz, Verantwortlichkeit und laufende Überwachung, um
+Risiken wie Halluzinationen, Ungenauigkeiten und Verzerrungen zu begrenzen.
+
+6.2 Ethischer und unethischer Einsatz im Vergleich
+--------------------------------------------------
+Beispiel Online-Händler, der mit KI Produkte empfiehlt:
+  - ETHISCH: Empfehlungen basieren auf früheren Käufen und angesehenen
+    Produkten, nichts Unangemessenes oder Unsicheres.
+  - UNETHISCH: Die KI drängt ständig zu teuren Artikeln oder Impulskäufen,
+    ohne Rücksicht auf Bedürfnisse oder Budget. Gewinn steht vor Kundenerlebnis
+    (profit over customer experience).
+
+6.3 Die drei Säulen
+-------------------
+
+  (1) TRANSPARENZ (transparency)
+      Die Funktionsweise und die Entscheidungsprozesse des Systems sind klar
+      und verständlich.
+      Beispiel: Eine Kredit-KI kann erklären, WARUM sie einen Antrag
+      genehmigt oder abgelehnt hat. Kunden verstehen die Entscheidung, und
+      Prüfer (auditors) oder Aufsichtsbehörden (regulators) können
+      kontrollieren, ob alles fair abläuft.
+
+  (2) VERANTWORTLICHKEIT (accountability)
+      Wenn etwas schiefgeht, gibt es einen klaren Weg, damit umzugehen.
+      Beispiel: Lehnt das System einen Kredit zu Unrecht ab, gibt es eine
+      verantwortliche Stelle, die die Entscheidung untersucht, den Fehler
+      behebt und dafür sorgt, dass er nicht wieder passiert.
+
+  (3) LAUFENDE ÜBERWACHUNG (ongoing monitoring)
+      KI-Modelle sind nicht perfekt und können mit der Zeit Verzerrungen oder
+      Ungenauigkeiten entwickeln. Regelmäßig Leistung und Ausgaben prüfen,
+      damit Probleme früh erkannt werden. Vergleich: "Gesundheits-Check"
+      für die KI.
+
+6.4 Praktische Wege zur Überwachung
+-----------------------------------
+  - Rückmeldeschleife (feedback loop): Nutzer können Probleme melden.
+    Beispiel: Google hat bei Suchergebnissen einen Feedback-Button zur
+    Relevanz und Genauigkeit.
+  - Internes Bewertungsteam (internal evaluation team), das das System
+    regelmäßig testet.
+  - Fairness-Prüfwerkzeuge (fairness-checking toolkit) als Teil der
+    KI-Ethikrichtlinien (AI ethics guidelines), mit denen Ingenieure Probleme
+    korrigieren können.
+
+6.5 Rechtliche Folgen (legal ramifications)
+-------------------------------------------
+Personen oder Organisationen können Klagen oder Strafen riskieren, wenn sie
+KI so einsetzen, dass sie
+  - bestimmte Gruppen diskriminiert,
+  - Datenschutzgesetze verletzt (privacy laws),
+  - Falschinformationen verbreitet.
+Beispiel: Ein KI-Einstellungstool diskriminiert Bewerber nach Alter,
+Geschlecht oder Herkunft. Das Unternehmen kann rechtlich belangt werden.
+
+6.6 Was Organisationen tun sollten
+----------------------------------
+  - Transparenz priorisieren
+  - Ethische Richtlinien entwickeln (ethical guidelines)
+  - Vielfältige und inklusive Datensätze nutzen (diverse and inclusive
+    datasets)
+  - Schulungen und Weiterbildung anbieten (training and education)
+  - Laufende Überwachung sicherstellen
+
+Ziel: Systeme, die vertrauenswürdig (trustworthy), zuverlässig (reliable) und
+fair (fair) sind.
+
+Merksatz Kapitel 6
+------------------
+Transparenz = erklären können. Verantwortlichkeit = jemand ist zuständig.
+Überwachung = regelmäßig prüfen.
+
+
+================================================================================
+KAPITEL 7: WISSENSCHECK UND ÜBUNGSFRAGEN
+Knowledge Check
+================================================================================
+
+Die Lernziele des Kurses, die im Wissenscheck geprüft werden:
+  - die wichtigsten Konzepte des Kurses kennen
+  - die Folgen von KI-Halluzinationen bei Bild und Text erkennen
+  - verstehen, wie der generative KI-Prozess unbeabsichtigt zu verzerrten oder
+    ungenauen Ergebnissen führt
+  - die vier Schritte zur Prüfung von KI-Ausgaben kennen
+  - Ansätze zum Verringern von Verzerrungen kennen
+  - die Bedeutung von ethischem und verantwortungsvollem KI-Einsatz erkennen
+
+Unten stehen eigene Übungsfragen zu genau diesen Zielen. Zuerst selbst
+antworten, dann die Lösung lesen. Bei mehreren richtigen Antworten steht das
+dabei.
+
+----------------------------------------------------------------------
+FRAGE 1 (zwei Antworten richtig)
+Welche zwei Aussagen beschreiben Folgen von KI-Halluzinationen?
+  A) Es entstehen falsche oder konstruierte Erzählungen.
+  B) Es kommt zu einem Verbot generativer KI.
+  C) Das Vertrauen in digitale Bilder und Online-Inhalte sinkt.
+  D) Cyberangriffe und Schadsoftware nehmen direkt zu.
+
+LÖSUNG: A und C.
+Begründung: Halluzinationen erzeugen überzeugende Falschinhalte und
+untergraben dadurch das Vertrauen. Ein Verbot (B) wäre ein Extremszenario
+und keine unmittelbare Folge. Cyberangriffe (D) sind ein anderes Thema.
+----------------------------------------------------------------------
+FRAGE 2 (zwei Antworten richtig)
+Warum kann ein KI-Modell unbeabsichtigt verzerrte Ausgaben erzeugen?
+  A) Die Trainingsdaten enthalten Verzerrungen.
+  B) Das Modell wird nur mit einem einzigen, einseitigen Datensatz trainiert.
+  C) Das Training dauerte nur kurz.
+  D) Ein kleines Team hat das Training durchgeführt.
+
+LÖSUNG: A und B.
+Begründung: Verzerrung hängt mit Daten und Modellgestaltung zusammen. Weder
+die Trainingsdauer (C) noch die Teamgröße (D) verursachen sie direkt.
+----------------------------------------------------------------------
+FRAGE 3 (zwei Antworten richtig)
+Die mittleren zwei Schritte der Prüfung von KI-Ausgaben sind "Ausgabe
+untersuchen" und "auf Verzerrungen prüfen". Was sind der erste und der
+letzte Schritt?
+  A) Verstehen, wie das KI-System funktioniert
+  B) Die Trainingsdaten des Tools überarbeiten
+  C) Die Grenzen der KI erkennen
+  D) Die Ausgabe an die Marke des Unternehmens anpassen
+
+LÖSUNG: A (erster Schritt) und C (letzter Schritt).
+Begründung: B ist eine mögliche FOLGE der Prüfung, D gehört zur Textredaktion.
+Beides gehört nicht zu den vier Prüfschritten.
+----------------------------------------------------------------------
+FRAGE 4 (eine Antwort richtig)
+Eine Kredit-KI lehnt Anträge aus bestimmten Gegenden zu Unrecht ab. Du
+korrigierst die Ergebnisse, NACHDEM das Modell seine Vorhersagen gemacht hat,
+und führst ein Fairness-Kriterium ein. Welche Methode ist das?
+  A) Datennachverarbeitung (data post-processing)
+  B) Datenvorverarbeitung (data pre-processing)
+  C) Algorithmische Anpassung (algorithmic adjustment)
+
+LÖSUNG: A.
+Begründung: Die Korrektur erfolgt nach der Vorhersage. Pre-processing ändert
+die Daten vor dem Training, algorithmische Anpassung ändert das Modell selbst.
+----------------------------------------------------------------------
+FRAGE 5 (eine Antwort richtig)
+Welche Praxis erkennt Probleme früh, damit Entwickler Ungenauigkeiten oder
+Verzerrungen korrigieren können?
+  A) Regelmäßig Leistung und Ausgaben der Modelle prüfen
+  B) Erklären, wie das Modell funktioniert, um seine Ausgaben zu rechtfertigen
+  C) Nur das technische Personal in KI schulen
+
+LÖSUNG: A (laufende Überwachung, ongoing monitoring).
+Begründung: B beschreibt Transparenz, C ist zu eng. Schulung sollte auch
+Beteiligte mit anderen Hintergründen und Rollen einschließen.
+----------------------------------------------------------------------
+FRAGE 6 (eine Antwort richtig)
+Welches ist ein Beispiel für Transparenz?
+  A) Die Kredit-KI erklärt, warum sie einen Antrag abgelehnt hat.
+  B) Eine Stelle ist für die Untersuchung falscher Entscheidungen zuständig.
+  C) Das Modell wird jeden Monat getestet.
+
+LÖSUNG: A. (B = Verantwortlichkeit, C = laufende Überwachung)
+----------------------------------------------------------------------
+FRAGE 7 (eine Antwort richtig)
+Das System für Personalbewertung bevorzugt Mitarbeiter aus der Zentrale. Du
+fügst Daten aus den weltweiten Niederlassungen hinzu. Welche Methode ist das?
+  A) Datenvorverarbeitung   B) Datennachverarbeitung   C) Algorithmische
+  Anpassung
+
+LÖSUNG: A. Die Trainingsdaten werden vor dem Training vielfältiger gemacht.
+----------------------------------------------------------------------
+FRAGE 8 (eine Antwort richtig)
+Der Spam-Filter stuft eine wichtige E-Mail als Spam ein. Zu welchem der vier
+Prüfschritte passt dieses Beispiel?
+  A) Schritt 1   B) Schritt 2   C) Schritt 3   D) Schritt 4
+
+LÖSUNG: D (Grenzen der KI erkennen: fehlender Kontext, kein gesunder
+Menschenverstand).
+----------------------------------------------------------------------
+FRAGE 9 (eine Antwort richtig)
+Was zeigt das Beispiel der Kinderbetreuungsgeld-Affäre in den Niederlanden?
+  A) KI braucht keine Prüfung
+  B) Verzerrungen können Menschen mit niedrigem Einkommen und aus
+     Minderheiten benachteiligen
+  C) Gesichtserkennung funktioniert bei allen gleich gut
+
+LÖSUNG: B. Deshalb müssen Ausgaben gerade bei Entscheidungen über Menschen
+regelmäßig auf Verzerrung geprüft werden.
+----------------------------------------------------------------------
+FRAGE 10 (Freitext, zum Üben)
+Nenne die drei Säulen des ethischen KI-Einsatzes und je ein Beispiel.
+
+MUSTERLÖSUNG:
+  Transparenz: Kredit-KI erklärt ihre Entscheidung.
+  Verantwortlichkeit: Es gibt eine zuständige Stelle, die Fehler untersucht.
+  Laufende Überwachung: Regelmäßige Prüfung, zum Beispiel Feedback-Button
+  oder internes Prüfteam.
+
+
+================================================================================
+KAPITEL 8: ZUSAMMENFASSUNG
+Let's Review
+================================================================================
+
+  - KI-Halluzinationen in mehreren Bereichen kennengelernt.
+  - Verstehen, wie KI verzerrte Ergebnisse liefern kann, die zu
+    Falschinformation oder Voreingenommenheit führen.
+  - KI-Inhalte kritisch bewerten und Ungenauigkeiten erkennen.
+  - Kennen von Methoden gegen Verzerrung: von der Datenvorverarbeitung bis zu
+    algorithmischen Anpassungen (und der Nachverarbeitung).
+  - Verstehen, warum ethischer Einsatz wichtig ist: Transparenz und
+    Verantwortlichkeit.
+
+
+================================================================================
+ANHANG A: GLOSSAR DEUTSCH - ENGLISCH
+================================================================================
+
+Allgemein
+---------
+Künstliche Intelligenz (KI)              artificial intelligence (AI)
+Generative KI                            generative AI
+Maschinelles Lernen                      machine learning (ML)
+Modell                                   model
+Trainingsdaten                           training data
+Eingabe / Ausgabe                        input / output
+KI-generierter Inhalt                    AI-generated content
+Großes Sprachmodell                      large language model (LLM)
+Bilderzeugung / Texterzeugung            image generation / text generation
+
+Kernbegriffe des Kurses
+-----------------------
+Halluzination                            hallucination
+Ungenauigkeit                            inaccuracy
+Verzerrung, Voreingenommenheit           bias
+Algorithmische Verzerrung                algorithmic bias
+Fehlinformation                          misinformation
+Desinformation                           disinformation
+Deepfake (täuschend echte Fälschung)     deep fake
+Zuverlässigkeit                          reliability
+Echtheit, Authentizität                  authenticity
+Diskriminierung                          discrimination
+Fairness                                 fairness
+Blinder Fleck (der KI)                   blind spot
+Grenzen / Einschränkungen                limitations
+Kritisches Denken                        critical thinking
+
+Prüfung und Korrektur
+---------------------
+Ausgabe überprüfen                       review the output
+Datenvorverarbeitung                     data pre-processing
+Algorithmische Anpassungen               algorithmic adjustments
+Datennachverarbeitung                    data post-processing
+Fairness-Bedingung                       fairness constraint
+Daten bereinigen                         data cleaning
+Daten validieren                         data validation
+Vielfältige Datensätze                   diverse datasets
+Risikobewertung                          risk assessment
+Schutzgeländer, Leitplanken (für KI)     guardrails
+
+Ethik und Verantwortung
+-----------------------
+Ethische KI                              ethical AI
+Ethische Überlegungen                    ethical considerations
+Transparenz                              transparency
+Verantwortlichkeit                       accountability
+Laufende Überwachung                     ongoing monitoring
+Rückmeldeschleife                        feedback loop
+Governance, Steuerung                    governance
+Haftung                                  liability
+Rechtliche Schritte                      legal action
+Regelwerke / Vorschriften                regulation
+Nichteinhaltung (von Vorschriften)       noncompliance
+Datenschutz                              data privacy
+Ethikgremium                             ethics board
+
+Beispiele und Anwendungen
+-------------------------
+Gesichtserkennung                        facial recognition
+Spam-Erkennung                           spam detection
+Kreditvergabe                            loan approval
+Postleitzahl                             zip code
+Bewerbungsvorauswahl                     resume screening
+Wiederholungstäter-Risiko                likelihood of reoffending
+
+
+================================================================================
+ANHANG B: BEISPIELE UND WOFÜR SIE STEHEN
+================================================================================
+
+  Beispiel                                  Zeigt
+  ----------------------------------------  ----------------------------------
+  Obama-Deepfake (Peele/BuzzFeed, 2018)     Halluzination/Fälschung als
+                                            Desinformation
+  GPT-3-Artikel im Guardian (2020)          Texte wirken menschlich, aber sind
+                                            KI-erzeugt
+  Wahl 2016, KI-Bots (Oxford-Studie)        Propaganda, Falschinformation
+  "Der Arzt ist ... er sagte"               Geschlechter-Verzerrung in Texten
+  Bewerber-Vorauswahl bevorzugt Männer      Verzerrung durch historische Daten
+  Chatbot nach 24 Stunden vom Netz          Lernen aus schlechten Nutzereingaben
+  US-Software für Rückfallrisiko            Rassistische Verzerrung in der Justiz
+  Kreditvergabe nach Adresse                Indirekte Diskriminierung
+  Niederländische Kindergeld-Affäre         Schritt 3 (Verzerrung prüfen)
+  Spam-Filter                               Schritt 4 (Grenzen der KI)
+  Gesichtserkennung, Fehlverhaftung 2020    Testen über Gruppen hinweg nötig
+  Händler mit Produktempfehlungen           Ethischer vs. unethischer Einsatz
+  Kredit-KI erklärt Entscheidung            Transparenz
+  Zuständige Stelle für Fehler              Verantwortlichkeit
+  Google-Feedback-Button                    Rückmeldeschleife (Überwachung)
+
+
+================================================================================
+ANHANG C: TIPPS FÜR DEN TEST
+================================================================================
+
+  1. Die vier Prüfschritte in der richtigen REIHENFOLGE auswendig lernen:
+     System verstehen -> Ausgabe untersuchen -> Verzerrung prüfen -> Grenzen
+     der KI erkennen.
+
+  2. Die drei Methoden gegen Verzerrung nach dem ZEITPUNKT unterscheiden:
+     vor dem Modell (Daten), im Modell (Algorithmus), nach dem Modell
+     (Ergebnisse).
+
+  3. Die drei Säulen nach ihrer FRAGE unterscheiden:
+       Transparenz       = Kann das System erklären, was es tut?
+       Verantwortlichkeit = Wer ist zuständig, wenn etwas schiefgeht?
+       Überwachung       = Wird regelmäßig geprüft?
+
+  4. Bei Fragen nach Ursachen von Verzerrung: Es geht um DATEN und
+     Modellgestaltung, nicht um Dauer oder Teamgröße.
+
+  5. Bei Fragen mit "zwei richtige Antworten": Alle Optionen einzeln prüfen
+     und extreme Aussagen (zum Beispiel Verbote) oder Nebenthemen (zum
+     Beispiel Cyberangriffe) eher ausschließen.
+
+  6. Zur Wiederholung: Kapitel 7 ohne Lösungen erneut beantworten und die
+     Beispiele aus Anhang B laut den Begriffen zuordnen.
+
+================================================================================
+ENDE DES LERNSKRIPTS
+================================================================================
